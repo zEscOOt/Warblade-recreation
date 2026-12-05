@@ -13,7 +13,8 @@ enum spriteType {
 	ANIMATION,
 	UI,
 	AUD,
-	RES
+	RES,
+	MENU
 };
 
 enum audioType {
@@ -60,31 +61,35 @@ struct spriteHandler {
 
 		switch (spriteType) {
 		case BACKGROUND:
-			prefix = "media/textures/background/";
+			prefix = "./media/textures/background/";
 		break;
 
 		case ENTITY:
-			prefix = "media/textures/entity/";
+			prefix = "./media/textures/entity/";
 		break;
 
 		case ANIMATION:
-			prefix = "media/textures/anim/";
+			prefix = "./media/textures/anim/";
 		break;
 
 		case UI:
-			prefix = "media/textures/UI/";
+			prefix = "./media/textures/UI/";
 		break;
 
 		case AUD:
-			prefix = "media/textures/UI/menu/audio/";
+			prefix = "./media/textures/UI/audio/";
+		break;
+
+		case MENU:
+			prefix = "./media/textures/UI/menu/";
 		break;
 
 		case RES:
-			prefix = "media/textures/UI/menu/res/";
+			prefix = "./media/textures/UI/res/";
 			break;
 
 		default:
-			prefix = "media/textures/";
+			prefix = "./media/textures/";
 		break;
 		}
 

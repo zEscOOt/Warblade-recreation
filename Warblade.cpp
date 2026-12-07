@@ -74,7 +74,7 @@ int main(void)
 
     
 
-    Player player(tex.loadSprite("player.png", ENTITY));
+    Player player(tex.loadSprite("player.png", ENTITY), R128x128);
 
     timer timedt;
 

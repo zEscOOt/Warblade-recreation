@@ -1,5 +1,10 @@
 # Warblade
 
+## Standards
+- Entity sprites must be 320x320 so as to not make scaling a nightmare.
+- Entity sprites must be of .png file type
+- When loading any texture/sprite call the loadSprite() function of the object tex for proper texture management
+
 ## Requirements
 
 - CMake 3.14 or newer

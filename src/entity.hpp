@@ -162,7 +162,8 @@ struct Entity
             DrawTextureEx(sprite, entityPos, 0.0f, (float)this->spriteScaler / 5, WHITE);
         };
 
-        this->hitBox.Draw(GREEN);
+        // For hitbox debugging
+        // this->hitBox.Draw(GREEN);
     }
 };
 

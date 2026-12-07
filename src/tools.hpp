@@ -150,7 +150,7 @@ struct audioHandler {
 		}
 		// TODO: if this is reached something bad might happen with no return statement
 		//return ;
-	};
+	}
 };
 
 // Only used for ingame music (not sound effects)

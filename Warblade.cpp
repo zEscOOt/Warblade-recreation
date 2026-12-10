@@ -17,6 +17,13 @@ enum class Scene
     LEVEL1
 };
 
+struct Handlers
+{
+    musicStream &music;
+    projectileHandler &proj;
+    spriteHandler &sprites;
+    entityHandler &entities;
+};
 
 //------------------------------------------------------------------------------------
 // Program main entry point
@@ -53,6 +60,11 @@ int main(void)
     Scene currentScene = Scene::MAIN_MENU;
     Dmelt doomTransition;
     musicStream musicHandler;
+    projectileHandler projectiles; // every projectile should be managed through this
+    entityHandler entities;
+
+    // NOTE: If only 1 handler is neccesary for you goal (example initializing player) you don't have to use this
+    Handlers handlers{musicHandler, projectiles, tex, entities};
 
     // Don't be a dumbass like me and put the background or ANY initializations before the window initialization...
     RenderTexture2D bgRender = LoadRenderTexture(
@@ -125,10 +137,13 @@ int main(void)
             if (IsKeyDown(KEY_LEFT)) player.updateVelocity(-playerAccel, 0.0f);
             // if (IsKeyDown(KEY_UP)) player.updateVelocity(0.0f, -playerAccel);
             // if (IsKeyDown(KEY_DOWN)) player.updateVelocity(0.0f, playerAccel);
-        
 
+            // if (IsKeyDown(KEY_SPACE)) player.fire();
+
+            timedt.getDelta(); // BUG?: this being in the if statement could cause some unexpected lifetime bevahours for projectiles
             player.applyVelocity(boundary);
-
+            // TODO: future entity handler
+            projectiles.update();
         }
         //----------------------------------------------------------------------------------
         // Draw
@@ -266,9 +281,9 @@ int main(void)
         );
 
         EndDrawing();
-
-        timedt.getDelta();
         //----------------------------------------------------------------------------------
     }
+    // WARNING: THIS SHOULD BE DELETED BEFORE ANY OF THE HANDLERS SINCE IT ONLY REFERENCES THEM
+    delete &handlers;
     return 0;
 }

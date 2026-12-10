@@ -61,7 +61,7 @@ struct Entity
     float fireRate = 0.75f; // fire once every n s
     const float dragScaler = 0.2f;
     float rotation = 0.0f; // In radians
-    int health;
+    int health = 100;
     bool isFriendly; // To make sure player can't hit himself with his own projectiles
 
     Entity(const Texture2D &loadedSprite, spriteSize scale = R320x320)
@@ -117,7 +117,7 @@ struct Entity
     {
         if(GetTime() - lastFired > fireRate){
             // NOTE: doesn't do sprite size yet
-            proj.append(tex.loadSprite("01.png", PROJECTILE), this->currentWeapon);
+            proj.append(tex.loadSprite("01.png", PROJECTILE), this->entityPos, this->currentWeapon);
         }
         return true;
     }
@@ -193,8 +193,8 @@ struct Player : Entity
         this->currentWeapon = weapon;
     }
 
-    void fire(){
-
+    void fire(projectileHandler &proj){
+        
     }
 };
 
@@ -207,8 +207,10 @@ struct Projectile : Entity
     // health will be damage
 	float lifetime = 30; // in seconds
 
-    Projectile(const Texture2D &loadedSprite, projectileType bulletType = BULLET, spriteSize scale = R64x64) : Entity(loadedSprite, scale){
+    Projectile(const Texture2D &loadedSprite, raylib::Vector2 pos, projectileType bulletType = BULLET, spriteSize scale = R64x64) : Entity(loadedSprite, scale)
+    {
         this->spriteScaler = scale;
+        this->entityPos = pos;
         switch (bulletType){
         case BULLET:
             this->setVelocity({0.0f, 40.0f});
@@ -224,5 +226,10 @@ struct Projectile : Entity
         default:
             break;
         }
+    }
+
+    void update(){
+        // TODO: check collision with every ENTITY on the map (not projectiles otherwise infinite loop);
+        // barrier type projectile would have to be entity with infite hp to block enemy projectiles 
     }
 };

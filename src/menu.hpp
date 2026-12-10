@@ -183,7 +183,6 @@ const float btnFadeInSpeed = 15.0f;
 const float glowSpeed = 0.2f;
 
 spriteHandler tex;
-projectileHandler projectiles; // every projectile should be managed through this
 timer timedt;
 audioHandler audHandler;
 

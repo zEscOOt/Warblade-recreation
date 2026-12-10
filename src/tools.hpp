@@ -2,10 +2,13 @@
 #include "raylib-cpp.hpp"
 #include "raylib.h"
 #include "ini.h"
+#include "entity.hpp"
 #include <cstring>
 #include <string>
 #include <unordered_map>
-#include <deque>
+#include <vector>
+#include <memory> // unique_ptr
+
 
 // Use this to declare what "type" the sprite is //
 enum spriteType {
@@ -299,22 +302,41 @@ void soundConfigLoad() {
 	}
 }
 
-struct projectileHandler {
+struct projectileHandler{
 private:
 	const int maxSize = 1024;
-	std::deque<Projectile> projectiles;
+	std::vector<std::unique_ptr<Projectile>> projectiles;
+
 public:
-	Projectile append(Texture2D const &tex, projectileType const &bulletType){
-		Projectile p = Projectile(tex, bulletType);
-		if(projectiles.size() <= 1024){
+	void append(Texture2D const &tex, raylib::Vector2 const &pos, projectileType const &bulletType)
+	{
+		if (projectiles.size() < maxSize)
+		{
+			std::unique_ptr<Projectile> p = std::make_unique<Projectile>(tex, pos, bulletType);
 			projectiles.emplace_back(p);
 		}
 	}
 
 	// call every frame
-	void update(){
-		for(auto &p : projectiles){
+	void update()
+	{
+		if (projectiles.empty())
+			return;
+		for (std::size_t i = 0; i < projectiles.size();)
+		{
+			Projectile &p = *projectiles.at(i);
 			p.lifetime -= GetFrameTime();
+			if (p.lifetime <= 0.0f || p.health <= 0)
+			{
+				projectiles.erase(projectiles.begin() + i);
+			}
+			else
+			{
+				++i;
+			}
 		}
 	}
+};
+
+struct entityHandler{
 };

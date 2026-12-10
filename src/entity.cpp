@@ -8,6 +8,7 @@ Projectile::Projectile(const Texture2D &loadedSprite, raylib::Vector2 pos, proje
     switch (bulletType)
     {
     case BULLET:
+        // BUG: only fires up, perhaps can swap it according to isFriendly?
         this->setVelocity({0.0f, -20.0f});
         break;
     default:

@@ -115,8 +115,9 @@ struct Entity
     {
         float currentTime = GetTime();
         if(currentTime - lastFired >= fireRate){
-            // NOTE: doesn't do sprite size yet
-            h.projectiles.append(h.sprites.loadSprite("11.png", PROJECTILE), this->entityPos, this->currentWeapon);
+            raylib::Vector2 bPos = this->entityPos;
+            bPos.x += this->hitBox.GetWidth() / 4; // FIX: this is a hack and would not work with different sprite sizes
+            h.projectiles.append(h.sprites.loadSprite("11.png", PROJECTILE), bPos, this->currentWeapon);
             this->lastFired = currentTime;
             return true;
         }
@@ -184,7 +185,7 @@ struct Projectile : Entity
     // health will be damage
     float lifetime = 15; // in seconds
 
-    Projectile(const Texture2D &loadedSprite, raylib::Vector2 pos, projectileType bulletType = BULLET, spriteSize scale = R128x128);
+    Projectile(const Texture2D &loadedSprite, raylib::Vector2 pos, projectileType bulletType = BULLET, spriteSize scale = R64x64);
     void update();
 };
 

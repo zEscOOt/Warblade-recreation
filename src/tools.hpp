@@ -314,7 +314,16 @@ public:
 
 	void append(Texture2D const &tex, raylib::Vector2 const &pos, projectileType const &bulletType);
 	void update();
+	void Draw();
 };
 
 struct entityHandler{
+};
+
+struct Handlers
+{
+	musicStream &music;
+	projectileHandler &projectiles;
+	spriteHandler &sprites;
+	entityHandler &entities;
 };

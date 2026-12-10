@@ -56,7 +56,7 @@ struct Entity
     projectileType currentWeapon = BULLET;
     spriteSize spriteScaler = R320x320;
     float lastFired = 0.0f;
-    float fireRate = 0.75f; // fire once every n s
+    float fireRate = 0.1f; // fire once every n s
     const float dragScaler = 0.2f;
     float rotation = 0.0f; // In radians
     int health = 100;
@@ -111,13 +111,16 @@ struct Entity
         this->velocity = this->velocity.Clamp(minVelocity, maxVelocity);
     }
 
-    bool fire(spriteHandler &tex, projectileHandler &proj)
+    bool fire(Handlers &h)
     {
-        if(GetTime() - lastFired > fireRate){
+        float currentTime = GetTime();
+        if(currentTime - lastFired >= fireRate){
             // NOTE: doesn't do sprite size yet
-            proj.append(tex.loadSprite("01.png", PROJECTILE), this->entityPos, this->currentWeapon);
+            h.projectiles.append(h.sprites.loadSprite("11.png", PROJECTILE), this->entityPos, this->currentWeapon);
+            this->lastFired = currentTime;
+            return true;
         }
-        return true;
+        return false;
     }
 
     raylib::Vector2 operator+=(raylib::Vector2 &vec2)
@@ -176,6 +179,15 @@ struct Entity
     }
 };
 
+struct Projectile : Entity
+{
+    // health will be damage
+    float lifetime = 15; // in seconds
+
+    Projectile(const Texture2D &loadedSprite, raylib::Vector2 pos, projectileType bulletType = BULLET, spriteSize scale = R128x128);
+    void update();
+};
+
 struct Player : Entity
 {
     
@@ -191,20 +203,8 @@ struct Player : Entity
         this->currentWeapon = weapon;
     }
 
-    void fire(projectileHandler &proj){
-        
-    }
 };
 
 struct Enemy : Entity
 {
-};
-
-struct Projectile : Entity
-{
-    // health will be damage
-	float lifetime = 30; // in seconds
-
-    Projectile(const Texture2D &loadedSprite, raylib::Vector2 pos, projectileType bulletType = BULLET, spriteSize scale = R64x64);
-    void update();
 };

@@ -17,14 +17,6 @@ enum class Scene
     LEVEL1
 };
 
-struct Handlers
-{
-    musicStream &music;
-    projectileHandler &proj;
-    spriteHandler &sprites;
-    entityHandler &entities;
-};
-
 //------------------------------------------------------------------------------------
 // Program main entry point
 //------------------------------------------------------------------------------------
@@ -138,7 +130,7 @@ int main(void)
             // if (IsKeyDown(KEY_UP)) player.updateVelocity(0.0f, -playerAccel);
             // if (IsKeyDown(KEY_DOWN)) player.updateVelocity(0.0f, playerAccel);
 
-            // if (IsKeyDown(KEY_SPACE)) player.fire();
+            if (IsKeyDown(KEY_SPACE)) player.fire(handlers);
 
             timedt.getDelta(); // BUG?: this being in the if statement could cause some unexpected lifetime bevahours for projectiles
             player.applyVelocity(boundary);
@@ -173,6 +165,7 @@ int main(void)
                 [&](){
                     test();
                     player.Draw();
+                    projectiles.Draw();
                 }
             );
 
@@ -186,6 +179,7 @@ int main(void)
                 [&](){
                     test();
                     player.Draw();
+                    projectiles.Draw();
                 },
 
                 [&](){
@@ -198,6 +192,7 @@ int main(void)
                         WHITE);
 
                     player.Draw();
+                    projectiles.Draw();
                 }
             );
             currentScene = Scene::LEVEL1;
@@ -233,6 +228,7 @@ int main(void)
 
                 test();
                 player.Draw();
+                projectiles.Draw();
                 break;
 
             case Scene::LEVEL1:
@@ -245,6 +241,7 @@ int main(void)
                     WHITE);
 
                 player.Draw();
+                projectiles.Draw();
                 break;
             }
 
@@ -284,6 +281,6 @@ int main(void)
         //----------------------------------------------------------------------------------
     }
     // WARNING: THIS SHOULD BE DELETED BEFORE ANY OF THE HANDLERS SINCE IT ONLY REFERENCES THEM
-    delete &handlers;
+    // delete &handlers;
     return 0;
 }

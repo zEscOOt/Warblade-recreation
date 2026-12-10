@@ -8,7 +8,7 @@ Projectile::Projectile(const Texture2D &loadedSprite, raylib::Vector2 pos, proje
     switch (bulletType)
     {
     case BULLET:
-        this->setVelocity({0.0f, 40.0f});
+        this->setVelocity({0.0f, -20.0f});
         break;
     default:
         break;
@@ -49,5 +49,15 @@ void projectileHandler::update()
         {
             ++i;
         }
+        // TODO: screenBoundary hack, make and actual no collision check version
+        p.applyVelocity(screenBoundary(1,1), false);
+    }
+}
+
+void projectileHandler::Draw(){
+    if (projectiles.empty())
+        return;
+    for(auto& p : projectiles){
+        p->Draw();
     }
 }

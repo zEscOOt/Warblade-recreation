@@ -2,12 +2,13 @@
 #include "raylib-cpp.hpp"
 #include "raylib.h"
 #include "ini.h"
-#include "entity.hpp"
 #include <cstring>
 #include <string>
 #include <unordered_map>
 #include <vector>
 #include <memory> // unique_ptr
+
+struct Projectile;
 
 
 // Use this to declare what "type" the sprite is //
@@ -70,7 +71,7 @@ enum unlock {
 	LOCKED
 };
 
-int isSoundUnlocked = unlock::UNLOCKED;
+inline int isSoundUnlocked = unlock::UNLOCKED;
 
 struct currentMusic {
 	Music CURRENT;
@@ -80,9 +81,9 @@ struct currentSound {
 	Sound CURRENT;
 };
 
-currentMusic currM;
-currentSound currS;
-config audioConf;
+inline currentMusic currM;
+inline currentSound currS;
+inline config audioConf;
 
 // Virtual resolution for scaling //
 struct virtualResolutions{
@@ -208,7 +209,7 @@ struct musicStream {
 
 // LOADS CONFIG TO UPDATE THE AUDIO LEVELS //
 
-void audioConfigLoad() {
+inline void audioConfigLoad() {
 
 	loadConfig("./config.ini", &audioConf);
 
@@ -255,7 +256,7 @@ void audioConfigLoad() {
 	}
 }
 
-void soundConfigLoad() {
+inline void soundConfigLoad() {
 
 	loadConfig("./config.ini", &audioConf);
 
@@ -308,34 +309,11 @@ private:
 	std::vector<std::unique_ptr<Projectile>> projectiles;
 
 public:
-	void append(Texture2D const &tex, raylib::Vector2 const &pos, projectileType const &bulletType)
-	{
-		if (projectiles.size() < maxSize)
-		{
-			std::unique_ptr<Projectile> p = std::make_unique<Projectile>(tex, pos, bulletType);
-			projectiles.emplace_back(p);
-		}
-	}
+	projectileHandler();
+	~projectileHandler();
 
-	// call every frame
-	void update()
-	{
-		if (projectiles.empty())
-			return;
-		for (std::size_t i = 0; i < projectiles.size();)
-		{
-			Projectile &p = *projectiles.at(i);
-			p.lifetime -= GetFrameTime();
-			if (p.lifetime <= 0.0f || p.health <= 0)
-			{
-				projectiles.erase(projectiles.begin() + i);
-			}
-			else
-			{
-				++i;
-			}
-		}
-	}
+	void append(Texture2D const &tex, raylib::Vector2 const &pos, projectileType const &bulletType);
+	void update();
 };
 
 struct entityHandler{

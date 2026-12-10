@@ -18,7 +18,7 @@ typedef struct config
 	int HIGHLIGHT;
 } config;
 
-void loadConfig(const char* path, config* config) {
+inline void loadConfig(const char* path, config* config) {
 
 	// DEFAULT CONFIG VALUES //
 	config->WIDTH = 960;
@@ -78,7 +78,7 @@ void loadConfig(const char* path, config* config) {
 // Replacement should also preserve the current buffer bounds: appending must
 // stop before the fixed 256-byte destination is full and must always leave room
 // for the terminating null character.
-void iniSave(int W, int H, int AUD, int DIFF, int FULL, int HIGH) {
+inline void iniSave(int W, int H, int AUD, int DIFF, int FULL, int HIGH) {
 	FILE* path = fopen("./config.ini", "wb");
 
 	if (path != NULL) {
@@ -92,7 +92,7 @@ void iniSave(int W, int H, int AUD, int DIFF, int FULL, int HIGH) {
 	}
 }
 
-void appendBuffer(char* buffer, char c) {
+inline void appendBuffer(char* buffer, char c) {
 	if (!iscntrl(c)) {
 		size_t length = strlen(buffer);
 

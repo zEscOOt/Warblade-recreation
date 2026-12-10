@@ -1,8 +1,6 @@
 #pragma once
 #include "raylib-cpp.hpp"
 #include "tools.hpp"
-#include "menu.hpp"
-#include "time.hpp"
 
 struct screenBoundary{
     // The original game only allows side to side movement therefore the player will be locked to the x-axis until
@@ -207,29 +205,6 @@ struct Projectile : Entity
     // health will be damage
 	float lifetime = 30; // in seconds
 
-    Projectile(const Texture2D &loadedSprite, raylib::Vector2 pos, projectileType bulletType = BULLET, spriteSize scale = R64x64) : Entity(loadedSprite, scale)
-    {
-        this->spriteScaler = scale;
-        this->entityPos = pos;
-        switch (bulletType){
-        case BULLET:
-            this->setVelocity({0.0f, 40.0f});
-            break;
-        // case TWIN_BULLET:
-        //     break;
-        // case SHOTGUN:
-        //     break;
-        // case BARRIER:
-        //     break;
-        // case MISSLE:
-        //     break;
-        default:
-            break;
-        }
-    }
-
-    void update(){
-        // TODO: check collision with every ENTITY on the map (not projectiles otherwise infinite loop);
-        // barrier type projectile would have to be entity with infite hp to block enemy projectiles 
-    }
+    Projectile(const Texture2D &loadedSprite, raylib::Vector2 pos, projectileType bulletType = BULLET, spriteSize scale = R64x64);
+    void update();
 };

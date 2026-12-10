@@ -2,9 +2,9 @@
 #include "raylib-cpp.hpp"
 #include "tools.hpp"
 #include "menu.hpp"
+#include "time.hpp"
 
-struct screenBoundary
-{
+struct screenBoundary{
     // The original game only allows side to side movement therefore the player will be locked to the x-axis until
     // further discussion
 
@@ -53,10 +53,13 @@ struct Entity
     raylib::Rectangle hurtBox;             // By making the hurtbox slightly smaller than the texture of the enemy we can improve the player experience in intense bullet hell moments
     raylib::Vector2 entityPos{0.0f, 0.0f}; // This is the top left pixel of the entity
     raylib::Vector2 velocity{0.0f, 0.0f};
-    const raylib::Vector2 maxVelocity = {10.0f, 10.0f};
-    const raylib::Vector2 minVelocity = -maxVelocity;
-    const float dragScaler = 0.2f;
+    const raylib::Vector2 maxVelocity = {10.0f, 10.0f}; // NOTE/BUG: both max V and min V are applied only when updateVelocity is called meaning
+    const raylib::Vector2 minVelocity = -maxVelocity;   // an entity with a high velocity on initialization will never get it's velocity clamped (will keep it this way for projectiles)
+    projectileType currentWeapon = BULLET;
     spriteSize spriteScaler = R320x320;
+    float lastFired = 0.0f;
+    float fireRate = 0.75f; // fire once every n s
+    const float dragScaler = 0.2f;
     float rotation = 0.0f; // In radians
     int health;
     bool isFriendly; // To make sure player can't hit himself with his own projectiles
@@ -110,6 +113,15 @@ struct Entity
         this->velocity = this->velocity.Clamp(minVelocity, maxVelocity);
     }
 
+    bool fire(spriteHandler &tex, projectileHandler &proj)
+    {
+        if(GetTime() - lastFired > fireRate){
+            // NOTE: doesn't do sprite size yet
+            proj.append(tex.loadSprite("01.png", PROJECTILE), this->currentWeapon);
+        }
+        return true;
+    }
+
     raylib::Vector2 operator+=(raylib::Vector2 &vec2)
     {
         this->updateVelocity(vec2);
@@ -136,7 +148,6 @@ struct Entity
 
     // This needs to be called if you want the entity to move
     // (Doesn't implement delta time...)
-    // TODO: Implament virtual resolution scaling
     raylib::Vector2 applyVelocity(screenBoundary boundary, bool applyDrag = true)
     {
         if (applyDrag) { this->applyDrag(); }
@@ -169,11 +180,21 @@ struct Entity
 
 struct Player : Entity
 {
+    
     Player(const Texture2D &loadedSprite, spriteSize scale = R320x320)
         : Entity(loadedSprite, scale)
     {
         this->setPos((virtualResolutions::VIRTUAL_WIDTH - this->hitBox.width) / 2.0f,
                      virtualResolutions::VIRTUAL_HEIGHT * 0.8f);
+		this->isFriendly = true;
+    }
+
+    void setWeapon(projectileType weapon){
+        this->currentWeapon = weapon;
+    }
+
+    void fire(){
+
     }
 };
 
@@ -183,4 +204,25 @@ struct Enemy : Entity
 
 struct Projectile : Entity
 {
+    // health will be damage
+	float lifetime = 30; // in seconds
+
+    Projectile(const Texture2D &loadedSprite, projectileType bulletType = BULLET, spriteSize scale = R64x64) : Entity(loadedSprite, scale){
+        this->spriteScaler = scale;
+        switch (bulletType){
+        case BULLET:
+            this->setVelocity({0.0f, 40.0f});
+            break;
+        // case TWIN_BULLET:
+        //     break;
+        // case SHOTGUN:
+        //     break;
+        // case BARRIER:
+        //     break;
+        // case MISSLE:
+        //     break;
+        default:
+            break;
+        }
+    }
 };

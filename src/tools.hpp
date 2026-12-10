@@ -5,6 +5,7 @@
 #include <cstring>
 #include <string>
 #include <unordered_map>
+#include <deque>
 
 // Use this to declare what "type" the sprite is //
 enum spriteType {
@@ -14,7 +15,9 @@ enum spriteType {
 	UI,
 	MENU,
 	AUD,
-	RES
+	RES,
+	PROJECTILE,
+	ENEMY
 };
 
 // divinding this by 5 gives you a scaler for an image of size 320x320
@@ -32,6 +35,30 @@ enum audioType {
 	OST,
 	SFX_ENTITY,
 	SFX_UI
+};
+
+enum projectileType {
+	BULLET,
+	TWIN_BULLET,
+	SHOTGUN,
+	BARRIER, // Short range wave that damages and blocks  
+	MISSLE,
+};
+
+
+// og game reference https://strategywiki.org/wiki/Warblade/Enemies
+enum enemyType {
+	BATTERFLY
+};
+
+// What enemies will be initialized with
+enum movementType { 
+	DOWN,
+	DOWN_WAVE, // multiple enemies start on top of each other and slowly fan out
+	SIN_WAVE,
+	ORGANIZE_LEFT, // Enemies go down 3/4 of the screen until swooping inwards into a randomly assigned grid
+	ORGANIZE_RIGHT, // same as above but from the right
+	HOVER_TOP // Goes left and right across the top of the screen
 };
 
 // Used for temporarly locking sound effects so they don't repeat 100 times a ms.
@@ -94,7 +121,12 @@ struct spriteHandler {
 		case RES:
 			prefix = "media/textures/UI/menu/res/";
 			break;
-
+		case PROJECTILE:
+			prefix = "media/textures/entity/projectile/";
+			break;
+		case ENEMY:
+			prefix = "media/textures/entity/enemy/";
+			break;
 		default:
 			prefix = "media/textures/";
 		break;
@@ -266,3 +298,23 @@ void soundConfigLoad() {
 		break;
 	}
 }
+
+struct projectileHandler {
+private:
+	const int maxSize = 1024;
+	std::deque<Projectile> projectiles;
+public:
+	Projectile append(Texture2D const &tex, projectileType const &bulletType){
+		Projectile p = Projectile(tex, bulletType);
+		if(projectiles.size() <= 1024){
+			projectiles.emplace_back(p);
+		}
+	}
+
+	// call every frame
+	void update(){
+		for(auto &p : projectiles){
+			p.lifetime -= GetFrameTime();
+		}
+	}
+};

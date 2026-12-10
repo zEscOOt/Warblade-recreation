@@ -72,10 +72,9 @@ int main(void)
     // temp music (later will change it)
     PlayMusicStream(musicHandler.loadMusic("title0.mp3"));
 
-    
-
     Player player(tex.loadSprite("player.png", ENTITY), R128x128);
 
+    // global timer since game start, updates at the end of drawing
     timer timedt;
 
     //Texture2D bg = LoadTexture("media/textures/background/space0.png");
@@ -268,6 +267,7 @@ int main(void)
 
         EndDrawing();
 
+        timedt.getDelta();
         //----------------------------------------------------------------------------------
     }
     return 0;

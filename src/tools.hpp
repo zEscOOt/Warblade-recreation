@@ -5,6 +5,11 @@
 #include <cstring>
 #include <string>
 #include <unordered_map>
+#include <vector>
+#include <memory> // unique_ptr
+
+struct Projectile;
+
 
 // Use this to declare what "type" the sprite is //
 enum spriteType {
@@ -14,7 +19,9 @@ enum spriteType {
 	UI,
 	MENU,
 	AUD,
-	RES
+	RES,
+	PROJECTILE,
+	ENEMY
 };
 
 // divinding this by 5 gives you a scaler for an image of size 320x320
@@ -34,13 +41,37 @@ enum audioType {
 	SFX_UI
 };
 
+enum projectileType {
+	BULLET,
+	TWIN_BULLET,
+	SHOTGUN,
+	BARRIER, // Short range wave that damages and blocks  
+	MISSLE,
+};
+
+
+// og game reference https://strategywiki.org/wiki/Warblade/Enemies
+enum enemyType {
+	BATTERFLY
+};
+
+// What enemies will be initialized with
+enum movementType { 
+	DOWN,
+	DOWN_WAVE, // multiple enemies start on top of each other and slowly fan out
+	SIN_WAVE,
+	ORGANIZE_LEFT, // Enemies go down 3/4 of the screen until swooping inwards into a randomly assigned grid
+	ORGANIZE_RIGHT, // same as above but from the right
+	HOVER_TOP // Goes left and right across the top of the screen
+};
+
 // Used for temporarly locking sound effects so they don't repeat 100 times a ms.
 enum unlock {
 	UNLOCKED,
 	LOCKED
 };
 
-int isSoundUnlocked = unlock::UNLOCKED;
+inline int isSoundUnlocked = unlock::UNLOCKED;
 
 struct currentMusic {
 	Music CURRENT;
@@ -50,9 +81,9 @@ struct currentSound {
 	Sound CURRENT;
 };
 
-currentMusic currM;
-currentSound currS;
-config audioConf;
+inline currentMusic currM;
+inline currentSound currS;
+inline config audioConf;
 
 // Virtual resolution for scaling //
 struct virtualResolutions{
@@ -94,7 +125,12 @@ struct spriteHandler {
 		case RES:
 			prefix = "media/textures/UI/menu/res/";
 			break;
-
+		case PROJECTILE:
+			prefix = "media/textures/entity/projectile/";
+			break;
+		case ENEMY:
+			prefix = "media/textures/entity/enemy/";
+			break;
 		default:
 			prefix = "media/textures/";
 		break;
@@ -150,7 +186,7 @@ struct audioHandler {
 		}
 		// TODO: if this is reached something bad might happen with no return statement
 		//return ;
-	};
+	}
 };
 
 // Only used for ingame music (not sound effects)
@@ -173,7 +209,7 @@ struct musicStream {
 
 // LOADS CONFIG TO UPDATE THE AUDIO LEVELS //
 
-void audioConfigLoad() {
+inline void audioConfigLoad() {
 
 	loadConfig("./config.ini", &audioConf);
 
@@ -220,7 +256,7 @@ void audioConfigLoad() {
 	}
 }
 
-void soundConfigLoad() {
+inline void soundConfigLoad() {
 
 	loadConfig("./config.ini", &audioConf);
 
@@ -266,3 +302,28 @@ void soundConfigLoad() {
 		break;
 	}
 }
+
+struct projectileHandler{
+private:
+	const int maxSize = 1024;
+	std::vector<std::unique_ptr<Projectile>> projectiles;
+
+public:
+	projectileHandler();
+	~projectileHandler();
+
+	void append(Texture2D const &tex, raylib::Vector2 const &pos, projectileType const &bulletType);
+	void update();
+	void Draw();
+};
+
+struct entityHandler{
+};
+
+struct Handlers
+{
+	musicStream &music;
+	projectileHandler &projectiles;
+	spriteHandler &sprites;
+	entityHandler &entities;
+};

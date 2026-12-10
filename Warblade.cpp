@@ -17,7 +17,6 @@ enum class Scene
     LEVEL1
 };
 
-
 //------------------------------------------------------------------------------------
 // Program main entry point
 //------------------------------------------------------------------------------------
@@ -53,6 +52,11 @@ int main(void)
     Scene currentScene = Scene::MAIN_MENU;
     Dmelt doomTransition;
     musicStream musicHandler;
+    projectileHandler projectiles; // every projectile should be managed through this
+    entityHandler entities;
+
+    // NOTE: If only 1 handler is neccesary for you goal (example initializing player) you don't have to use this
+    Handlers handlers{musicHandler, projectiles, tex, entities};
 
     // Don't be a dumbass like me and put the background or ANY initializations before the window initialization...
     RenderTexture2D bgRender = LoadRenderTexture(
@@ -72,10 +76,9 @@ int main(void)
     // temp music (later will change it)
     PlayMusicStream(musicHandler.loadMusic("title0.mp3"));
 
-    
-
     Player player(tex.loadSprite("player.png", ENTITY), R128x128);
 
+    // global timer since game start, updates at the end of drawing
     timer timedt;
 
     //Texture2D bg = LoadTexture("media/textures/background/space0.png");
@@ -126,10 +129,13 @@ int main(void)
             if (IsKeyDown(KEY_LEFT)) player.updateVelocity(-playerAccel, 0.0f);
             // if (IsKeyDown(KEY_UP)) player.updateVelocity(0.0f, -playerAccel);
             // if (IsKeyDown(KEY_DOWN)) player.updateVelocity(0.0f, playerAccel);
-        
 
+            if (IsKeyDown(KEY_SPACE)) player.fire(handlers);
+
+            timedt.getDelta(); // BUG?: this being in the if statement could cause some unexpected lifetime bevahours for projectiles
             player.applyVelocity(boundary);
-
+            // TODO: future entity handler
+            projectiles.update();
         }
         //----------------------------------------------------------------------------------
         // Draw
@@ -159,6 +165,7 @@ int main(void)
                 [&](){
                     test();
                     player.Draw();
+                    projectiles.Draw();
                 }
             );
 
@@ -172,6 +179,7 @@ int main(void)
                 [&](){
                     test();
                     player.Draw();
+                    projectiles.Draw();
                 },
 
                 [&](){
@@ -184,6 +192,7 @@ int main(void)
                         WHITE);
 
                     player.Draw();
+                    projectiles.Draw();
                 }
             );
             currentScene = Scene::LEVEL1;
@@ -219,6 +228,7 @@ int main(void)
 
                 test();
                 player.Draw();
+                projectiles.Draw();
                 break;
 
             case Scene::LEVEL1:
@@ -231,6 +241,7 @@ int main(void)
                     WHITE);
 
                 player.Draw();
+                projectiles.Draw();
                 break;
             }
 
@@ -267,8 +278,9 @@ int main(void)
         );
 
         EndDrawing();
-
         //----------------------------------------------------------------------------------
     }
+    // WARNING: THIS SHOULD BE DELETED BEFORE ANY OF THE HANDLERS SINCE IT ONLY REFERENCES THEM
+    // delete &handlers;
     return 0;
 }

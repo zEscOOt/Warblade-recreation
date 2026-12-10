@@ -14,7 +14,7 @@ file(GLOB_RECURSE SRC_HEADERS CONFIGURE_DEPENDS
     "${CMAKE_CURRENT_SOURCE_DIR}/src/*.hpp"
 )
 
-add_executable(Warblade Warblade.cpp ${SRC_HEADERS})
+add_executable(Warblade Warblade.cpp src/entity.cpp ${SRC_HEADERS})
 target_link_libraries(Warblade PRIVATE raylib raylib_cpp::raylib_cpp)
 
 add_custom_command(TARGET Warblade POST_BUILD

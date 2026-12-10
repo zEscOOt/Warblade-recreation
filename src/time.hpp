@@ -13,6 +13,9 @@ struct timer{
 		}
 
 		return elapsedTime += dt;
+	}
 
+	void reset(){
+		this->elapsedTime = 0.0f;
 	}
 };

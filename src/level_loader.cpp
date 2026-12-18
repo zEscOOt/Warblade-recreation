@@ -16,7 +16,9 @@ void LevelEvent::spawn(entityHandler& entities, spriteHandler& textures, int cou
 			statSpeed,
 			statDamage,
 			statHealth,
-			moveType
+			moveType,
+			score
+
 		);
 	}
 }
@@ -57,9 +59,9 @@ std::vector<LevelEvent> LoadLevelEvents(const std::string& filePath)
 		if (line.back() == '\r') line.pop_back();
 
 		std::stringstream ss(line);
-		std::string cols[9];
+		std::string cols[10];
 
-		for (int i = 0; i < 9; i++)
+		for (int i = 0; i < 10; i++)
 		{
 			std::getline(ss, cols[i], ',');
 			cols[i] = Trim(cols[i]);
@@ -76,6 +78,7 @@ std::vector<LevelEvent> LoadLevelEvents(const std::string& filePath)
 		ev.statHealth = std::stoi(cols[7]);
 		ev.moveType = cols[8].empty() ? "DOWN" : cols[8];
 		ev.spriteName = ev.target + ".png";
+		ev.score = cols[9].empty() ? 100 : std::stoi(cols[9]);
 
 
 		events.push_back(ev);

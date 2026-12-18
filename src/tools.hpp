@@ -320,24 +320,23 @@ private:
 public:
 	projectileHandler();
 	~projectileHandler();
+	
 
 	void append(Texture2D const &tex, raylib::Vector2 const &pos, projectileType const &bulletType);
 	void update();
 	void Draw();
 };
-void checkCollisions(projectileHandler& projectiles, Player& player);
-
 struct entityHandler {
 private:
 	const int maxSize = 1024;
 	std::vector<std::unique_ptr<Enemy>> enemies;
 
 public:
+	int score = 0;
 	entityHandler() = default;
 	~entityHandler() = default;
 
-
-	void append(Texture2D const& tex, raylib::Vector2 const& pos, float speed, int damage, int health, std::string const& moveType, spriteSize size = R128x128);
+	void append(Texture2D const& tex, raylib::Vector2 const& pos, float speed, int damage, int health, std::string const& moveType, int scoreVal = 100, spriteSize size = R128x128);
 	void update();
 	void Draw();
 	void checkCollisions(projectileHandler& projectiles, Player& player);

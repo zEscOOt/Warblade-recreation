@@ -1,7 +1,7 @@
-timestamp, action     , target   , x  , y  , statSpeed, statDamage, statHealth, moveType
-      4.0, spawn_2_150, BATTERFLY, 500, 100,       2.0,         10,        200, SIN_WAVE
-      6.0, spawn_2_150, TANKER   , 500, 100,       2.0,         10,        200, DOWN
-      8.0, spawn_2_150, MOTHWING , 500, 100,       2.0,         10,        200, ORGANIZE_LEFT
-     10.0, spawn_2_150, UFO      , 500, 100,       2.0,         10,        200, ORGANIZE_RIGHT
-     12.0, spawn_5    , BATTERFLY, 500, 100,       2.0,         10,        200, DOWN_WAVE
-     14.0, spawn_2_150, BATTERFLY, 500, 100,       2.0,         10,        200, SIN_WAVE
+timestamp, action     , target   , x  , y  , statSpeed, statDamage, statHealth, moveType       , score
+      4.0, spawn_2_150, BATTERFLY, 500, 100,       2.0,         10,        200, SIN_WAVE       , 100
+      6.0, spawn_2_150, TANKER   , 500, 100,       2.0,         10,        200, DOWN           , 500
+      8.0, spawn_2_150, MOTHWING , 500, 100,       2.0,         10,        200, ORGANIZE_LEFT  , 300
+     10.0, spawn_2_150, UFO      , 500, 100,       2.0,         10,        200, ORGANIZE_RIGHT , 150
+     12.0, spawn_5    , BATTERFLY, 500, 100,       2.0,         10,        200, DOWN_WAVE      , 100
+     14.0, spawn_2_150, BATTERFLY, 500, 100,       2.0,         10,        200, SIN_WAVE       , 100

@@ -17,6 +17,7 @@ struct LevelEvent {
     int statHealth = 0;
     std::string moveType;    
     std::string spriteName;
+    int score = 0;
 
     LevelEvent() = default;
     void spawn(entityHandler& entities, spriteHandler& textures, int count, float spacingX) const;

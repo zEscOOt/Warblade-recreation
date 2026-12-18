@@ -263,8 +263,10 @@ int main(void)
                 test();
                 player.Draw();
                 entities.Draw();
-                DrawText(TextFormat("Events: %d | Timer: %.1f | Index: %d", (int)levelEvents.size(), levelTimer, (int)nextEventIndex), 20, 20, 30, YELLOW);
+                //Event tracker, doubt ill need this anymore
+                DrawText(TextFormat("Events: %d | Timer: %.1f | Index: %d", (int)levelEvents.size(), levelTimer, (int)nextEventIndex), 40, 75, 30, YELLOW);
                 projectiles.Draw();
+                DrawText(TextFormat("SCORE: %06d", entities.score), 40, 30, 35, WHITE);
                 break;
 
             case Scene::LEVEL1:
